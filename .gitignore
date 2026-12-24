@@ -20,4 +20,4 @@ serious.txt
 inspect_*.txt
 lookup_sample*.txt
 selftest_report.txt
-.streamlit/secrets.toml
+.streamlit/secrets.toml*.docx

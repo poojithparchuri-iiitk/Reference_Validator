@@ -122,6 +122,53 @@ app.py          Streamlit app
 run_*.py        batch scripts
 ```
 
+## Using it on your own PDFs
+
+### One paper (any venue)
+
+1. Start the app: `python -m streamlit run app.py`
+2. Upload the paper's PDF.
+3. Read the results: each reference gets Found, Check, Not found or Error, with the matched paper title, the source
+   (arXiv, DOI, CrossRef) and the kind of record.
+4. Download the CSV if you want to keep the results.
+
+### A whole proceedings volume (many papers in one PDF)
+
+1. Upload the proceedings PDF in the app. It splits it into papers, extracts the references of each paper and
+   verifies them.
+2. Read the **audit summary** first. It lists papers with a suspicious extraction: references cited in the text but
+   missing from the list, merged entries, duplicates, too few references, numbering gaps.
+3. Check the flagged papers by eye before trusting their numbers. The audit exists so that bad extractions are
+   flagged, not hidden.
+4. Download the CSV for all papers and references.
+
+The splitting step was built and tested on COLING 2025. For another venue, run one volume first and read the audit
+before running the rest. Page headers or paper boundaries in a different layout may need tuning.
+
+### From Python (a list of reference strings)
+
+```python
+from refcheck.api import validate_reference_texts
+
+results = validate_reference_texts(reference_strings, mailto="you@example.com")
+```
+
+Use your own email in `mailto`. CrossRef asks for one so it can contact you about heavy use.
+
+### Reading the results
+
+- **Found**: a record with the same title (and, where needed, a shared author and a close year) exists.
+- **Check**: a close but not certain match. Compare by eye.
+- **Not found**: no record with that title. The app says what the reference probably is (paper not indexed, web page,
+  software, report, book, thesis). This is not a verdict that it is wrong.
+- **Error**: the lookup failed (timeout or rate limit). Run it again.
+
+### What it cannot do
+
+- Scanned PDFs with no text layer (there is no OCR).
+- Check that a cited paper supports the claim it is cited for. It checks existence only.
+- Work offline. Every lookup needs internet access.
+
 ## Limitations
 
 - The accuracy of the Found / Check / Not found decisions has not been measured against a hand-labelled sample. The
