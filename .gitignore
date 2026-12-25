@@ -19,5 +19,5 @@ check_results.txt
 serious.txt
 inspect_*.txt
 lookup_sample*.txt
-selftest_report.txt
-.streamlit/secrets.toml*.docx
+.streamlit/secrets.toml
+*.docx

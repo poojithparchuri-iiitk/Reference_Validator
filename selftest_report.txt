@@ -1,0 +1,17 @@
+--- arXiv: four IDs plus one malformed ID in the SAME request ---
+PASS  arXiv:1706.03762   expected ['match'], got 'match'  similarity 1.00, type None, source None, title 'Attention Is All You Need'
+PASS  arXiv:2010.11929   expected ['match'], got 'match'  similarity 1.00, type None, source None, title 'An Image is Worth 16x16 Words: Transformers for Im'
+PASS  arXiv:2501.99999   expected ['no such id'], got 'no such id'  
+PASS  arXiv:1706.03763   expected ['different', 'no such id'], got 'different'  similarity 0.00, type None, source None, title 'The higher spin Laplace operator in several vector'
+PASS  arXiv:9999.99999   malformed ID, got 'no such id'  
+
+--- DOIs: CrossRef, DataCite, a missing DOI, a wrong DOI, a cut-off DOI ---
+PASS  10.1145/3007651            expected ['match'] via CrossRef, got 'match'  similarity 1.00, type journal-article, source CrossRef, title 'High-Performance Computing with Quantum Processing'
+PASS  10.5281/zenodo.12786681    expected ['match'] via DataCite, got 'match'  similarity 1.00, type dataset, source DataCite, title 'Example dataset for QUILT2'
+PASS  10.5281/zenodo.6518360     expected ['match'] via DataCite, got 'match'  similarity 1.00, type dataset, source DataCite, title 'Example Data for PlotsOfData Tutorial'
+PASS  10.5281/zenodo.4769814     expected ['match'] via DataCite, got 'match'  similarity 1.00, type dataset, source DataCite, title 'ANANSE example data'
+PASS  10.1145/0000000.0000000    expected ['no such doi'], got 'no such doi'  
+PASS  10.1145/3007652            expected ['different', 'no such doi'], got 'different'  similarity 0.40, type journal-article, source CrossRef, title 'Sketching Computation with Stochastic Processing E'
+PASS  10.1109/QCE57702.2023      expected ['check'], got 'check'  similarity 1.00, type proceedings, source CrossRef, title '2023 IEEE International Conference on Quantum Comp'
+
+12 of 12 checks behaved as expected.

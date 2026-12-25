@@ -86,9 +86,10 @@ kind. Results can be downloaded as CSV.
 
 | Script | Purpose |
 |---|---|
-| `run_batch.py` | Extract references from a whole proceedings PDF |
-| `run_validate_all.py` | Verify every reference (retries failed lookups) |
-| `run_export_all.py` | Export all results to CSV |
+| `run_batch.py` | Check extraction on a folder of PDFs (no internet needed) |
+| `run_export_all.py` | Save all papers, references and audit results in one file the app can open |
+| `run_validate_all.py` | Verify every reference in that file (retries failed lookups) |
+| `run_report.py` | Build a Word report of all papers and references from the verified file |
 | `run_answer_key.py` | Measure extraction accuracy against arXiv answer keys |
 
 ## Use it from your own code
